@@ -10,7 +10,6 @@
 <section class="section featured-places" id="featured-places">
     <div class="section-header">
         <div>
-            <p class="eyebrow">KHÁM PHÁ QUẢNG TRỊ</p>
             <h2>Địa điểm nổi bật</h2>
         </div>
         <a href="<?= e(url('/locations')) ?>">Xem thêm</a>
@@ -46,52 +45,15 @@
     </div>
 </section>
 
-<?php
-$anh = [
-    'du-lich-thanh-co-quang-tri-noi-mau-xuong-hoa-vao-dat-me-phan-van-travel-2.webp',
-    'images (1).jpg',
-    'images (2).jpg',
-    'images (3).jpg',
-    'images.jpg',
-    'nha-tu-lao-bao-dia-nguc-tran-gian-khamphadisan-4.jpg'
-];
-
-function layAnh($tenTour, $anh) {
-    if ($tenTour == 'Thành cổ Quảng Trị') {
-        return asset('images/' . $anh[0]);
-    }
-
-    if ($tenTour == 'Địa đạo Vịnh Mốc') {
-        return asset('images/' . $anh[4]);
-    }
-
-    if ($tenTour == 'Cầu Hiền Lương - Sông Bến Hải') {
-        return asset('images/' . $anh[1]);
-    }
-
-    if ($tenTour == 'Khe Sanh') {
-        return asset('images/' . $anh[2]);
-    }
-
-    if ($tenTour == 'Di tích sân bay Tà Cơn') {
-        return asset('images/' . $anh[3]);
-    }
-
-    if ($tenTour == 'Nhà tù Lao Bảo') {
-        return asset('images/' . $anh[5]);
-    }
-
-    return asset('images/' . $anh[0]);
-}
-?>
-
 <?php if ($searchQuery !== ''): ?>
 <section class="section search-results">
     <h2>Kết quả tìm kiếm: <?= e($searchQuery) ?></h2>
     <div class="cards">
         <?php foreach ($searchResults as $result): ?>
         <article class="card">
-            <img src="<?= e(layAnh($result['tour_name'], $anh)) ?>" alt="<?= e($result['tour_name']) ?>">
+            <?php if (!empty($result['image'])): ?>
+                <img src="<?= e(asset($result['image'])) ?>" alt="<?= e($result['tour_name']) ?>">
+            <?php endif; ?>
             <div class="card-body">
                 <h3><?= e($result['tour_name']) ?></h3>
                 <p>Địa điểm: <?= e($result['location']) ?></p>
@@ -118,7 +80,9 @@ function layAnh($tenTour, $anh) {
     <div class="cards">
         <?php foreach ($featuredTours as $tour): ?>
         <article class="card">
-            <img src="<?= e(layAnh($tour['tour_name'], $anh)) ?>" alt="<?= e($tour['tour_name']) ?>">
+            <?php if (!empty($tour['image'])): ?>
+                <img src="<?= e(asset($tour['image'])) ?>" alt="<?= e($tour['tour_name']) ?>">
+            <?php endif; ?>
             <div class="card-body">
                 <h3><?= e($tour['tour_name']) ?></h3>
                 <p>Địa chỉ: <?= e($tour['location']) ?></p>

@@ -1,57 +1,47 @@
 <?php
 declare(strict_types=1);
 
+// Chuyển ký tự đặc biệt để chữ không bị hiểu nhầm là mã HTML.
 function e(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 
-function base_path(): string
-{
-    $directory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
-    if (substr($directory, -7) === '/public') {
-        $directory = substr($directory, 0, -7);
-    }
-
-    return $directory === '/' || $directory === '.' ? '' : rtrim($directory, '/');
-}
-
+// Tạo đường dẫn đến trang trong dự án.
 function url(string $path = ''): string
 {
-    return base_path() . '/' . ltrim($path, '/');
+    $folder = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
+    return $folder . '/' . ltrim($path, '/');
 }
 
+// Tạo đường dẫn đến ảnh, CSS hoặc file trong thư mục public.
 function asset(string $path): string
 {
     return url('/public/' . ltrim($path, '/'));
 }
 
+// Nạp phần đầu trang, nội dung trang và phần cuối trang.
 function render(string $view, array $data = []): void
 {
-    extract($data, EXTR_SKIP);
-    require ROOT_PATH . '/app/Views/layouts/header.php';
+    // Chuyển dữ liệu từ controller thành biến để trang sử dụng.
+    $title = $data['title'] ?? '';
+    $searchQuery = $data['searchQuery'] ?? '';
+    $activePage = $data['activePage'] ?? '';
+    $featuredTours = $data['featuredTours'] ?? [];
+    $searchResults = $data['searchResults'] ?? [];
 
-    $phpView = ROOT_PATH . '/app/Views/' . $view . '.php';
-    $htmlView = ROOT_PATH . '/app/Views/' . $view . '.html';
-    if (is_file($phpView)) {
-        require $phpView;
-    } elseif (is_file($htmlView)) {
-        require $htmlView;
-    } else {
+    $viewPath = ROOT_PATH . '/app/Views/' . $view . '.php';
+
+    if (!is_file($viewPath)) {
+        $viewPath = ROOT_PATH . '/app/Views/' . $view . '.html';
+    }
+
+    if (!is_file($viewPath)) {
         throw new RuntimeException('View not found: ' . $view);
     }
 
+    require ROOT_PATH . '/app/Views/layouts/header.php';
+    require $viewPath;
     require ROOT_PATH . '/app/Views/layouts/footer.php';
 }
 
-function flash(string $key, ?string $message = null): ?string
-{
-    if ($message !== null) {
-        $_SESSION['_flash'][$key] = $message;
-        return null;
-    }
-
-    $value = $_SESSION['_flash'][$key] ?? null;
-    unset($_SESSION['_flash'][$key]);
-    return $value;
-}

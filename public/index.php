@@ -19,7 +19,4 @@ spl_autoload_register(static function (string $class): void {
     }
 });
 
-$router = new Router();
-$router->get('/', 'HomeController@index');
-$router->get('/locations', 'HomeController@locations');
-$router->dispatch();
+(new Router())->dispatch();

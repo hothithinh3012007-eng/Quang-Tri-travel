@@ -10,29 +10,26 @@ class Tour
         $this->db = Database::connection();
     }
 
-    public function getFeatured(int $limit = 3): array
+    public function getFeatured(): array
     {
         $sql = "
             SELECT 
-                t.id,
                 t.tour_name,
                 t.location,
-                t.duration,
-                t.image,
-                t.description,
-                t.services,
+                CASE t.tour_name
+                    WHEN 'Thành cổ Quảng Trị' THEN 'images/du-lich-thanh-co-quang-tri-noi-mau-xuong-hoa-vao-dat-me-phan-van-travel-2.webp'
+                    WHEN 'Địa đạo Vịnh Mốc' THEN 'images/images.jpg'
+                    WHEN 'Cầu Hiền Lương - Sông Bến Hải' THEN 'images/du-lich-thanh-co-quang-tri-noi-mau-xuong-hoa-vao-dat-me-phan-van-travel-2.webp'
+                    ELSE t.image
+                END AS image,
                 MIN(d.price) AS price
             FROM tour t
             LEFT JOIN departure d ON d.tour_id = t.id AND d.status = 'open'
             GROUP BY t.id
             ORDER BY t.id ASC
-            LIMIT :limit
+            LIMIT 3
         ";
-        $statement = $this->db->prepare($sql);
-        $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
-        $statement->execute();
-
-        return $statement->fetchAll();
+        return $this->db->query($sql)->fetchAll();
     }
 
     public function getByCategory(int $categoryId, int $limit = 3): array

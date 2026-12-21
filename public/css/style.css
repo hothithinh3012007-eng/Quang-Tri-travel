@@ -110,15 +110,6 @@ img {
     font: inherit;
 }
 
-.search-submit svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-}
-
 .search-submit:hover {
     background: #972727;
 }
@@ -130,8 +121,7 @@ img {
     margin-left: auto;
 }
 
-.nav a,
-.nav-label {
+.nav a {
     color: #333;
     font-weight: 600;
     white-space: nowrap;
@@ -146,25 +136,6 @@ img {
     min-height: 55vh;
     padding-top: 24px;
     padding-bottom: 36px;
-}
-
-.alert {
-    margin: 0 0 18px;
-    padding: 12px 16px;
-    border: 1px solid transparent;
-    border-radius: 5px;
-}
-
-.alert-success {
-    color: #185b32;
-    background: #e8f5ec;
-    border-color: #b9dfc4;
-}
-
-.alert-danger {
-    color: #842029;
-    background: #f8d7da;
-    border-color: #f1aeb5;
 }
 
 .banner {

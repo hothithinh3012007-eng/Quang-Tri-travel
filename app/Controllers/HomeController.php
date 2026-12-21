@@ -8,7 +8,7 @@ class HomeController
         $tourModel = new Tour();
         $searchInput = $_GET['q'] ?? '';
         $searchQuery = is_string($searchInput) ? trim($searchInput) : '';
-        $featuredTours = $searchQuery === '' ? $tourModel->getFeatured(3) : [];
+        $featuredTours = $searchQuery === '' ? $tourModel->getFeatured() : [];
         $searchResults = $searchQuery !== '' ? $tourModel->search($searchQuery) : [];
 
         render('home/index', [
